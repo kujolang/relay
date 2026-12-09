@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+import os
 import re
 import sys
 from pathlib import Path
@@ -12,9 +13,13 @@ def main():
     root = Path(sys.argv[1] if len(sys.argv) > 1 else ".").resolve()
     failures = []
     checked = 0
-    for document in sorted(root.rglob("*.md")):
-        if any(part in {".git", ".relay", ".workcell", "dist", "kennel_packages"} for part in document.parts):
-            continue
+    excluded = {".git", ".relay", ".workcell", "dist", "kennel_packages"}
+    documents = []
+    if excluded.isdisjoint(root.parts):
+        for directory, directories, files in os.walk(root):
+            directories[:] = [name for name in directories if name not in excluded]
+            documents.extend(Path(directory) / name for name in files + directories if name.endswith(".md"))
+    for document in sorted(documents):
         text = document.read_text(encoding="utf-8")
         for match in LINK.finditer(text):
             raw = match.group(1).strip()
