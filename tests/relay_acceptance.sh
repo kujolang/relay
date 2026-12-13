@@ -17,6 +17,8 @@ fi
 
 export KUJO
 "$KUJO" run "$ROOT/tests/relay_contract_tests.kujo" --interpreter
+env -u RELAY_WATCHDOG_URL -u RELAY_WATCHDOG_API_URL -u RELAY_WATCHDOG_API_TOKEN \
+  "$KUJO" run "$ROOT/tests/watchdog_unconfigured.kujo" --interpreter
 bash "$ROOT/tests/markdown_links.sh"
 bash "$ROOT/tests/release_metadata.sh"
 

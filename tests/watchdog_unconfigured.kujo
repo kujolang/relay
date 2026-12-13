@@ -1,0 +1,11 @@
+from src.watchdog import health_check, proxy_config_check, correlation_check
+
+health := health_check()
+assert(health["ok"] == false && health["healthy"] == false && health["status"] == 0, "unconfigured health returns a failure")
+assert(health["endpoint"] == "/healthz", "health receipt names its endpoint")
+config := proxy_config_check()
+assert(config["ok"] == false && config["configured"] == false && config["status"] == 0, "unconfigured proxy returns a failure")
+assert(config["endpoint"] == "/api/proxy-config", "proxy receipt names its endpoint")
+correlation := correlation_check("test-correlation", "test-request")
+assert(correlation["ok"] == false && correlation["matched"] == false && correlation["status"] == 0, "unconfigured correlation returns a failure")
+assert(starts_with(correlation["endpoint"], "/api/requests?"), "correlation receipt names its endpoint")

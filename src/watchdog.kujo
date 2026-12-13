@@ -71,7 +71,9 @@ func endpoint(path) {
 
 func get_json(path) {
     url := endpoint(path)
-    if url == "" { return {"ok": false, "status": 0, "error": "RELAY_WATCHDOG_URL or RELAY_WATCHDOG_API_URL must be an http(s) URL"} }
+    if url == "" {
+        return {"ok": false, "status": 0, "error": "RELAY_WATCHDOG_URL or RELAY_WATCHDOG_API_URL must be an http(s) URL", "endpoint": path}
+    }
     headers := {"Accept": "application/json"}
     api_token := env_or("RELAY_WATCHDOG_API_TOKEN", "")
     if api_token != "" { headers["X-Watchdog-Token"] := api_token }
