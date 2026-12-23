@@ -2,8 +2,10 @@
 
 All notable Relay changes are recorded here. Relay follows semantic versioning for the product; mission and evidence contract identifiers are versioned independently.
 
-## [Unreleased]
+## [1.1.1] - 2026-12-23
 
+- Verify compatibility with the official Kujo 1.11.0 release.
+- Refresh the pinned SDKs and local evidence tools. Preserve the 1.0.0 mission format.
 - Bind worker tools and execution policy to the issued capability, and enforce UTF-8 byte budgets.
 - Verify run artifacts against sealed state, keep export files outside the state store, and mask credentials in captured evidence.
 - Evaluate bounded Git and file observations without routing repository paths through a shell command.
