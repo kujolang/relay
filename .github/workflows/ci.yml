@@ -38,34 +38,34 @@ jobs:
         with:
           persist-credentials: false
           repository: kujolang/kujo
-          ref: 9b77dce592047121cb71066629836ad89252f3ce
+          ref: 82c79a67849d8b8c1ddf6998df3a64dea2c7aadc
           path: kujo
       - name: Checkout AI SDK
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
         with:
           persist-credentials: false
           repository: kujolang/ai-sdk
-          ref: d3c6def0f7844f8b42bd92d3b176e80283af8e79
+          ref: d67d9d953dd186834a191df7979dab2d20e9b1cd
           path: ai-sdk
       - name: Checkout Agents SDK
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
         with:
           persist-credentials: false
           repository: kujolang/agents-sdk
-          ref: e92a61ec1df21c89ae26f411838b4669405a0765
+          ref: 616e0c2f017354ffdc0fb00b680d057b3383b4cd
           path: agents-sdk
       - name: Checkout Kujo Agents
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
         with:
           persist-credentials: false
           repository: kujolang/kujo-agents
-          ref: f0c95b66fbc74057481ef228961eb6e69ff8886a
+          ref: 62fbc7306fbba9cad265d30a0724b096ba30a60f
           path: kujo-agents
       - name: Install Watchdog runtime
         id: watchdog-runtime
-        uses: kujolang/kujo/.github/actions/setup-kujo@fc53093f35e4236682bbbf5ab1ccc8d2b4df990c
+        uses: kujolang/kujo/.github/actions/setup-kujo@82c79a67849d8b8c1ddf6998df3a64dea2c7aadc
         with:
-          version: v1.6.0
+          version: v1.11.0
       - name: Select Watchdog runtime for integration checks
         shell: bash
         env:
@@ -76,63 +76,62 @@ jobs:
         with:
           persist-credentials: false
           repository: kujolang/watchdog
-          ref: 9e82e8f5b05edca948f6a432ae517031388296e6
+          ref: e53b30e6066c5c621265154d5d75004c97ca10d9
           path: watchdog
       - name: Checkout PackWrite
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
         with:
           persist-credentials: false
           repository: kujolang/packwrite
-          ref: 0cb9487e4c02218bb4a18efe68b8a0c22998f715
+          ref: b4d0f9c9df161d71a974bcc68772db409babaf90
           path: packwrite
       - name: Checkout RunLedger
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
         with:
           persist-credentials: false
           repository: kujolang/runledger
-          ref: 5cf186c9b56b540970f75e33a06f50d3dac833a8
+          ref: ec3588e820f0913d7b296687becb6cbf99a2b831
           path: runledger
       - name: Checkout ChangeBucket
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
         with:
           persist-credentials: false
           repository: kujolang/changebucket
-          ref: 373ac51a572bd3bb0510ac718ac1bab065c84735
+          ref: ee4b86515657396fb0cdb4f3a57985a2134a5aa0
           path: changebucket
       - name: Checkout Eval
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
         with:
           persist-credentials: false
           repository: kujolang/eval
-          ref: dce9d030a3547803dab876b404c44c25b247dde1
+          ref: 80d22bea12a7f437bd42498cb1efced17d877b9f
           path: eval
       - name: Checkout Kennel
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
         with:
           persist-credentials: false
           repository: kujolang/kennel
-          ref: 6df043c3ba0bde4445cc8f8f7d4c01c60c9c6d7e
+          ref: 4d26faebbb6dd783b4d2b6c4782a56d7046ad130
           path: kennel
       - name: Checkout ShipCheck
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
         with:
           persist-credentials: false
           repository: kujolang/shipcheck
-          ref: 2768e3040e766b0befd354db4427afc4c7a81899
+          ref: ce73cfec4f3c716c1268e15c7f879d1dedd7389c
           path: shipcheck
 
-      - name: Setup pinned Rust toolchain action
-        uses: dtolnay/rust-toolchain@29eef336d9b2848a0b548edc03f92a220660cdb8
-
-      - name: Build pinned Kujo runtime
-        shell: bash
-        run: cargo build --release --locked --manifest-path kujo/Cargo.toml --bin kujo
+      - name: Install released Kujo runtime
+        id: runtime
+        uses: kujolang/kujo/.github/actions/setup-kujo@82c79a67849d8b8c1ddf6998df3a64dea2c7aadc
+        with:
+          version: v1.11.0
 
       - name: Run complete Relay release gate
         working-directory: relay
         shell: bash
         env:
-          KUJO_BIN: ${{ github.workspace }}/kujo/target/release/kujo
+          KUJO_BIN: ${{ steps.runtime.outputs.kujo-path }}
           KUJO_SOURCE_ROOT: ${{ github.workspace }}/kujo
           RELAY_AI_SDK_PATH: ${{ github.workspace }}/ai-sdk
           RELAY_AGENTS_SDK_PATH: ${{ github.workspace }}/agents-sdk
@@ -170,7 +169,7 @@ jobs:
         working-directory: relay
         shell: bash
         env:
-          KUJO_BIN: ${{ github.workspace }}/kujo/target/release/kujo
+          KUJO_BIN: ${{ steps.runtime.outputs.kujo-path }}
           RELAY_BENCHMARK_ITERATIONS: 1
         run: bash scripts/benchmark_profiles.sh "${RUNNER_TEMP}/relay-representative-performance"
 

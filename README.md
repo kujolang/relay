@@ -1,6 +1,6 @@
 # Kujo Relay
 
-[![Version](https://img.shields.io/badge/version-1.1.0-black)](https://github.com/kujolang/relay)
+[![Version](https://img.shields.io/badge/version-1.1.1-black)](https://github.com/kujolang/relay)
 [![License](https://img.shields.io/badge/license-MIT-lightgrey)](LICENSE)
 [![built with Kujo](https://img.shields.io/badge/built%20with-Kujo-white.svg)](https://github.com/kujolang/kujo)
 [![CI](https://img.shields.io/github/actions/workflow/status/kujolang/relay/ci.yml?branch=main&style=flat&label=CI&color=black)](https://github.com/kujolang/relay/actions/workflows/ci.yml)
@@ -25,14 +25,14 @@ The complete surface, exit codes, flags, environment, and JSON contracts are in 
 
 ## Installation
 
-Relay is distributed as source. Use Kujo 1.0.0 at the exact revision in [`RUNTIME_VERSION`](RUNTIME_VERSION); release and CI dependency revisions are recorded in [`release/dependencies.json`](release/dependencies.json).
+Relay is distributed as source. Use Kujo 1.11.0 at the exact revision in [`RUNTIME_VERSION`](RUNTIME_VERSION); release and CI dependency revisions are recorded in [`release/dependencies.json`](release/dependencies.json).
 
 ```bash
 git clone https://github.com/kujolang/relay.git
 cd relay
-git checkout v1.1.0
+git checkout v1.1.1
 export KUJO_BIN=/path/to/kujo
-test "$($KUJO_BIN --version | awk '{print $2}')" = "1.0.0"
+test "$($KUJO_BIN --version | awk '{print $2}')" = "1.11.0"
 ./bin/relay --version
 ```
 
@@ -148,7 +148,7 @@ The next bounded improvement set is tracked in the [v87 enhancement backlog](doc
 
 Relay product version, mission format, and evidence contracts are independent:
 
-- product and CLI: `1.0.0`;
+- product and CLI: `1.1.1`;
 - current mission format: `1.0.0`;
 - accepted legacy mission format: `0.1.0` for the Relay 1.x line;
 - event, receipt, run, export, verification, sizes, tool-result, packet-manifest, and capability identifiers retain their existing `v1` names.

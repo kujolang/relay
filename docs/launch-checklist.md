@@ -15,7 +15,7 @@ This checklist separates repository-controlled preparation from exact-candidate,
 
 ## Exact-candidate verification
 
-- [ ] Focused commands and aggregate acceptance pass with Kujo `9b77dce592047121cb71066629836ad89252f3ce` for the final candidate commit.
+- [ ] Focused commands and aggregate acceptance pass with Kujo `82c79a67849d8b8c1ddf6998df3a64dea2c7aadc` for the final candidate commit.
 - [ ] Kennel validation passes for the final candidate commit.
 - [ ] ShipCheck gate exits `0` with 16/16 checks passing for the final candidate commit.
 - [ ] Two artifact builds from the same commit are equivalent and the archive-install smoke passes.
@@ -35,7 +35,7 @@ Until these items pass, external provider compatibility is an explicit release b
 ## External GitHub administration
 
 - [x] GitHub-hosted Linux, macOS x86_64, and macOS arm64 runners start successfully for the candidate branch.
-- [x] Required pinned ecosystem sources are publicly readable by the least-privilege GitHub token, including `kujolang/kujo-agents` revision `f0c95b66fbc74057481ef228961eb6e69ff8886a`; CI does not require a private cross-repository token.
+- [x] Required pinned ecosystem sources are publicly readable by the least-privilege GitHub token, including `kujolang/kujo-agents` revision `62fbc7306fbba9cad265d30a0724b096ba30a60f`; CI does not require a private cross-repository token.
 - [x] `main` requires the Linux, macOS x86_64, macOS arm64, and artifact-guard checks; administrators are included, force pushes and deletion are blocked, and the approval-gated `release` environment is configured.
 - [ ] The final candidate CI and release-preparation workflow runs are retained and reviewed.
 
