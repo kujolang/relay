@@ -46,3 +46,15 @@ If approval, credentials, Watchdog API visibility, usage fields, or an external 
 ## Watchdog release pin
 
 The integration pins Watchdog 2.0.1. The release workflow selects Kujo 1.11.0 through `RELAY_WATCHDOG_KUJO_BIN`. Before running external proof, deploy that exact Watchdog commit and set the GitHub Actions variable `RELAY_WATCHDOG_DEPLOYED_REVISION` to the observed deployed commit. The workflow compares that value with `release/dependencies.json`; a source checkout alone is not deployment evidence.
+
+## GitHub release environment
+
+The protected `release` environment supplies the proxy secret `RELAY_WATCHDOG_URL`.
+Set `RELAY_WATCHDOG_API_URL` when the API cannot be derived from the proxy URL.
+Configure `RELAY_WATCHDOG_PROXY_TOKEN` and `RELAY_WATCHDOG_API_TOKEN` as secrets
+when required by the deployed services. Set the verified deployment revision,
+`RELAY_LIVE_MODEL` and any `RELAY_WATCHDOG_UPSTREAM_PROFILE` as variables.
+For a provider requiring a caller key, the workflow maps the secret
+`RELAY_LIVE_PROVIDER_API_KEY` to `OPENAI_API_KEY`. Keep server-managed keys
+on Watchdog. Missing core settings and a mismatched revision stop the proof
+before either provider call. A configured variable is not proof of deployment.

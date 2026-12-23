@@ -10,14 +10,24 @@ test -n "$OUTPUT" && test ! -e "$OUTPUT"
 test -x "$KUJO"
 test "${RELAY_OFFLINE_FIXTURE:-true}" = "false"
 test "${RELAY_WATCHDOG_VERIFY:-false}" = "true"
-test -n "${RELAY_WATCHDOG_URL:-}"
+# Never print endpoint, credential or model values in diagnostics.
+missing=()
+for key in RELAY_WATCHDOG_URL RELAY_WATCHDOG_DEPLOYED_REVISION RELAY_LIVE_MODEL RELAY_LIVE_PROVIDER; do
+  if [[ -z "${!key:-}" ]]; then missing+=("$key"); fi
+done
+if (( ${#missing[@]} )); then
+  printf 'BLOCKED missing live verification setting: %s\n' "${missing[@]}" >&2
+  exit 1
+fi
+expected_watchdog="$(jq -er '.dependencies.watchdog.revision' "$ROOT/release/dependencies.json")"
+if [[ "$RELAY_WATCHDOG_DEPLOYED_REVISION" != "$expected_watchdog" ]]; then
+  echo 'BLOCKED deployed Watchdog revision differs from release/dependencies.json' >&2
+  exit 1
+fi
 test -n "${RELAY_EXPECTED_COMMIT:-}"
 test "$(git -C "$ROOT" rev-parse HEAD)" = "$RELAY_EXPECTED_COMMIT"
 test -z "$(git -C "$ROOT" status --porcelain)"
-test -n "${RELAY_LIVE_MODEL:-}"
-test -n "${RELAY_LIVE_PROVIDER:-}"
 test -f "${RELAY_LIVE_MISSION:-}"
-test "${RELAY_WATCHDOG_DEPLOYED_REVISION:-}" = "$(jq -r '.dependencies.watchdog.revision' "$ROOT/release/dependencies.json")"
 jq -e '.version == "1.0.0" and .agent_tool_mode == "provider" and (.agent_tool_allowlist | length) > 0 and .budgets.max_tool_calls <= 16 and .budgets.max_tool_turns <= 4 and .budgets.max_tokens <= 65536' "$RELAY_LIVE_MISSION" >/dev/null
 
 for dependency in kujo ai-sdk agents-sdk watchdog; do
