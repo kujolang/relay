@@ -29,4 +29,21 @@ grep -Fqx 'stage = "production"' "$ROOT/kennel.toml"
 grep -Fqx 'stability = "stable"' "$ROOT/kennel.toml"
 grep -Fqx 'public_api = true' "$ROOT/kennel.toml"
 
-echo "PASS Relay release metadata consistency"
+
+# Exercise only failing preconditions in an empty environment.
+for revision in '' incorrect; do
+  if diagnostic=$(env -i PATH="$PATH" KUJO_BIN="$(command -v bash)" RELAY_LIVE_PROVIDER_APPROVED=true \
+    RELAY_OFFLINE_FIXTURE=false RELAY_WATCHDOG_VERIFY=true RELAY_LIVE_MODEL=private-model \
+    RELAY_LIVE_PROVIDER=openai-compatible RELAY_WATCHDOG_URL="${revision:+private-route}" \
+    RELAY_WATCHDOG_DEPLOYED_REVISION="$revision" \
+    bash "$ROOT/scripts/live_provider_verification.sh" "$ROOT/.never-created" 2>&1); then
+    exit 1
+  fi
+  [[ "$diagnostic" != *private-* ]]
+  if [[ -z "$revision" ]]; then
+    [[ "$diagnostic" == *RELAY_WATCHDOG_URL* && "$diagnostic" == *RELAY_WATCHDOG_DEPLOYED_REVISION* ]]
+  else
+    [[ "$diagnostic" == *'deployed Watchdog revision differs'* ]]
+  fi
+done
+echo "PASS Relay release metadata consistency and live preconditions"
